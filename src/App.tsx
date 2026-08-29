@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Movie } from './types'
+import MovieList from './MovieList'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
@@ -15,11 +16,13 @@ function App() {
   const [count, setCount] = useState(0)
   const [movies] = useState<Movie[]>(initialMovies)
 
-  // Temporary: no UI yet, so log the state to confirm it's there.
-  console.log(movies)
-
   return (
     <>
+      <section id="watchlist">
+        <h1>My Watchlist</h1>
+        <MovieList movies={movies} />
+      </section>
+
       <section id="center">
         <div className="hero">
           <img src={heroImg} className="base" width="170" height="179" alt="" />
