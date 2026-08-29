@@ -1,11 +1,22 @@
 import { useState } from 'react'
+import type { Movie } from './types'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
 import './App.css'
 
+const initialMovies: Movie[] = [
+  { id: '1', title: 'Arrival', year: 2016, watched: true },
+  { id: '2', title: 'Parasite', year: 2019, watched: false },
+  { id: '3', title: 'Dune', year: 2021, watched: false },
+]
+
 function App() {
   const [count, setCount] = useState(0)
+  const [movies] = useState<Movie[]>(initialMovies)
+
+  // Temporary: no UI yet, so log the state to confirm it's there.
+  console.log(movies)
 
   return (
     <>
