@@ -10,12 +10,20 @@ const initialMovies: Movie[] = [
 ]
 
 function App() {
-  const [movies] = useState<Movie[]>(initialMovies)
+  const [movies, setMovies] = useState<Movie[]>(initialMovies)
+
+  function toggleWatched(id: string) {
+    setMovies((currentMovies) =>
+      currentMovies.map((movie) =>
+        movie.id === id ? { ...movie, watched: !movie.watched } : movie,
+      ),
+    )
+  }
 
   return (
     <main>
       <h1>My Watchlist</h1>
-      <MovieList movies={movies} />
+      <MovieList movies={movies} onToggleWatched={toggleWatched} />
     </main>
   )
 }

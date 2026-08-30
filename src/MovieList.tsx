@@ -2,14 +2,22 @@ import type { Movie } from './types'
 
 type MovieListProps = {
   movies: Movie[]
+  onToggleWatched: (id: string) => void
 }
 
-function MovieList({ movies }: MovieListProps) {
+function MovieList({ movies, onToggleWatched }: MovieListProps) {
   return (
     <ul>
       {movies.map((movie) => (
         <li key={movie.id}>
-          {movie.title} ({movie.year}) {movie.watched ? '— watched' : ''}
+          <label>
+            <input
+              type="checkbox"
+              checked={movie.watched}
+              onChange={() => onToggleWatched(movie.id)}
+            />
+            {movie.title} ({movie.year})
+          </label>
         </li>
       ))}
     </ul>
